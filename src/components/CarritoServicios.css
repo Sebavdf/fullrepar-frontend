@@ -1,0 +1,133 @@
+.carrito-servicios {
+  margin: 0 0 2rem;
+  padding: 1.25rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.carrito-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.carrito-encabezado h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.carrito-encabezado p,
+.carrito-vacio {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.carrito-contador {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.65rem;
+  color: #38bdf8;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.carrito-vacio {
+  margin: 1rem 0 0;
+}
+
+.carrito-lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carrito-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #334155;
+}
+
+.carrito-item span {
+  font-size: 0.9rem;
+}
+
+.carrito-quitar,
+.carrito-vaciar {
+  padding: 0.45rem 0.7rem;
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.carrito-quitar:hover,
+.carrito-vaciar:hover {
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.carrito-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.carrito-enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  color: #ffffff;
+  background-color: #16a34a;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.carrito-enviar:hover {
+  background-color: #15803d;
+}
+
+.carrito-nota {
+  display: block;
+  margin-top: 0.9rem;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.btn-cotizar-servicio.servicio-agregado {
+  background-color: #334155;
+}
+
+.btn-cotizar-servicio.servicio-agregado:hover {
+  background-color: #475569;
+}
+
+@media (max-width: 560px) {
+  .carrito-encabezado {
+    flex-direction: column;
+  }
+
+  .carrito-acciones {
+    flex-direction: column-reverse;
+  }
+
+  .carrito-enviar,
+  .carrito-vaciar {
+    width: 100%;
+  }
+}

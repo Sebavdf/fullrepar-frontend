@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import './Servicios.css';
+import CarritoServicios from '../components/CarritoServicios';
 
-function TarjetaServicio({ item }) {
+function TarjetaServicio({ item, agregado, onToggleCarrito }) {
   const [desplegado, setDesplegado] = useState(false);
 
   return (
@@ -49,16 +50,13 @@ function TarjetaServicio({ item }) {
         </div>
 
         <div className="tarjeta-acciones">
-          <a
-            href={`https://wa.me/56928168355?text=Hola,%20necesito%20agendar%20visita%20para%20reparar:%20${encodeURIComponent(
-              item.titulo
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-cotizar-servicio"
+          <button
+            type="button"
+            className={`btn-cotizar-servicio ${agregado ? 'servicio-agregado' : ''}`}
+            onClick={() => onToggleCarrito(item)}
           >
-            Consultar por WhatsApp
-          </a>
+            {agregado ? 'Quitar del carrito' : 'Agregar al carrito'}
+          </button>
         </div>
       </div>
     </article>
@@ -66,6 +64,8 @@ function TarjetaServicio({ item }) {
 }
 
 export default function Servicios() {
+  const [carrito, setCarrito] = useState([]);
+
   const servicios = [
     {
       id: 'lavado',
@@ -131,6 +131,27 @@ export default function Servicios() {
     }
   ];
 
+  const alternarServicio = (servicio) => {
+    setCarrito((actual) =>
+      actual.some((item) => item.id === servicio.id)
+        ? actual.filter((item) => item.id !== servicio.id)
+        : [...actual, servicio]
+    );
+  };
+
+  const quitarServicio = (servicioId) => {
+    setCarrito((actual) => actual.filter((item) => item.id !== servicioId));
+  };
+
+  const vaciarCarrito = () => setCarrito([]);
+
+  const mensajeCarrito = [
+    'Hola, quisiera cotizar o agendar estos servicios:',
+    ...carrito.map((item) => `- ${item.titulo}`),
+    '',
+    'Quedo atento/a a la coordinación y al presupuesto.'
+  ].join('\n');
+
   return (
     <section className="page-servicios-container">
       <header className="servicios-header">
@@ -141,9 +162,21 @@ export default function Servicios() {
         </p>
       </header>
 
+      <CarritoServicios
+        servicios={carrito}
+        mensaje={mensajeCarrito}
+        onQuitar={quitarServicio}
+        onVaciar={vaciarCarrito}
+      />
+
       <div className="grilla-servicios">
         {servicios.map((item) => (
-          <TarjetaServicio key={item.id} item={item} />
+          <TarjetaServicio
+            key={item.id}
+            item={item}
+            agregado={carrito.some((servicio) => servicio.id === item.id)}
+            onToggleCarrito={alternarServicio}
+          />
         ))}
       </div>
     </section>
