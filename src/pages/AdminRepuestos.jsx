@@ -8,17 +8,24 @@ export default function AdminRepuestos() {
   const [password, setPassword] = useState('');
 
   // Estados para crear o editar un repuesto
-  const [editandoId, setEditandoId] = useState(null); // <-- Si tiene un ID, estamos en modo UPDATE
+  const [editandoId, setEditandoId] = useState(null);
   const [nombre, setNombre] = useState('');
   const [estado, setEstado] = useState('Nuevo');
+  const [precio, setPrecio] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [imagenBase64, setImagenBase64] = useState('');
   const [repuestos, setRepuestos] = useState([]);
 
+  const formatearCLP = (valor) =>
+    new Intl.NumberFormat('es-CL', {
+      style: 'currency',
+      currency: 'CLP',
+    }).format(valor || 0);
+
   const cargarRepuestos = () => {
     fetch('http://localhost:8080/api/repuestos')
       .then((res) => res.json())
-      .then((data) => setRepuestos(data))
+      .then((data) => setRepuestos(Array.isArray(data) ? data : []))
       .catch((err) => console.error('Error cargando repuestos:', err));
   };
 
@@ -79,6 +86,7 @@ export default function AdminRepuestos() {
     setEditandoId(item.id);
     setNombre(item.nombre);
     setEstado(item.estado);
+    setPrecio(item.precio ?? 0);
     setDescripcion(item.descripcion);
     setImagenBase64(item.imagenUrl || '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -88,6 +96,7 @@ export default function AdminRepuestos() {
     setEditandoId(null);
     setNombre('');
     setEstado('Nuevo');
+    setPrecio('');
     setDescripcion('');
     setImagenBase64('');
   };
@@ -97,7 +106,6 @@ export default function AdminRepuestos() {
     e.preventDefault();
     const miToken = localStorage.getItem('token_fullrepar');
 
-    // Si editandoId tiene valor usa PUT, si es null usa POST
     const url = editandoId
       ? `http://localhost:8080/api/repuestos/${editandoId}`
       : 'http://localhost:8080/api/repuestos';
@@ -112,6 +120,7 @@ export default function AdminRepuestos() {
       body: JSON.stringify({
         nombre,
         estado,
+        precio: Number(precio) || 0,
         descripcion,
         imagenUrl: imagenBase64 || null,
         disponible: true
@@ -177,20 +186,34 @@ export default function AdminRepuestos() {
       <section className="page" style={{ maxWidth: '400px', margin: '3rem auto', padding: '1rem' }}>
         <h2>Acceso Administrador</h2>
         <form onSubmit={manejarLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <input
-            type="text"
-            placeholder="Usuario (ej: admin)"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Contraseña"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <label htmlFor="admin-username">
+            Usuario
+            <input
+              id="admin-username"
+              type="text"
+              autoComplete="username"
+              placeholder="Usuario (ej: admin)"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+            />
+          </label>
+
+          <label htmlFor="admin-password">
+            Contraseña
+            <input
+              id="admin-password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Contraseña"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+            />
+          </label>
+
           <button type="submit" className="btn-primary-small">Ingresar</button>
         </form>
       </section>
@@ -202,7 +225,7 @@ export default function AdminRepuestos() {
     <section className="page" style={{ maxWidth: '700px', margin: '2rem auto', padding: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h2>Panel de Repuestos (Oracle XE)</h2>
-        <button onClick={cerrarSesion}>Cerrar sesión</button>
+        <button type="button" onClick={cerrarSesion}>Cerrar sesión</button>
       </div>
 
       <form onSubmit={guardarRepuesto} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', margin: '1.5rem 0' }}>
@@ -212,31 +235,64 @@ export default function AdminRepuestos() {
           </p>
         )}
 
-        <input
-          type="text"
-          placeholder="Nombre del repuesto (ej: Presostato digital LG)"
-          value={nombre}
-          onChange={(e) => setNombre(e.target.value)}
-          required
-        />
+        <label htmlFor="rep-nombre">
+          Nombre del repuesto
+          <input
+            id="rep-nombre"
+            type="text"
+            placeholder="Ej: Presostato digital LG"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            required
+            style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+          />
+        </label>
 
-        <select value={estado} onChange={(e) => setEstado(e.target.value)}>
-          <option value="Nuevo">Nuevo</option>
-          <option value="Nuevo - Alternativo">Nuevo - Alternativo</option>
-          <option value="Original de desarme">Original de desarme</option>
-          <option value="Chequeada en banco">Chequeada en banco</option>
-          <option value="Recuperado">Recuperado</option>
-          <option value="Reacondicionado">Reacondicionado</option>
-          <option value="Usado">Usado</option>
-          <option value="A pedido">A pedido</option>
-        </select>
+        <label htmlFor="rep-estado">
+          Estado del componente
+          <select
+            id="rep-estado"
+            value={estado}
+            onChange={(e) => setEstado(e.target.value)}
+            style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+          >
+            <option value="Nuevo">Nuevo</option>
+            <option value="Nuevo - Alternativo">Nuevo - Alternativo</option>
+            <option value="Original de desarme">Original de desarme</option>
+            <option value="Chequeada en banco">Chequeada en banco</option>
+            <option value="Recuperado">Recuperado</option>
+            <option value="Reacondicionado">Reacondicionado</option>
+            <option value="Usado">Usado</option>
+            <option value="A pedido">A pedido</option>
+          </select>
+        </label>
 
-        <textarea
-          placeholder="Descripción técnica o compatibilidad"
-          value={descripcion}
-          onChange={(e) => setDescripcion(e.target.value)}
-          required
-        />
+        <label htmlFor="rep-precio">
+          Precio (CLP)
+          <input
+            id="rep-precio"
+            type="number"
+            min="0"
+            step="100"
+            placeholder="Ej: 15990"
+            value={precio}
+            onChange={(e) => setPrecio(e.target.value)}
+            required
+            style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+          />
+        </label>
+
+        <label htmlFor="rep-descripcion">
+          Descripción técnica
+          <textarea
+            id="rep-descripcion"
+            placeholder="Descripción técnica o compatibilidad"
+            value={descripcion}
+            onChange={(e) => setDescripcion(e.target.value)}
+            required
+            style={{ display: 'block', width: '100%', marginTop: '0.3rem' }}
+          />
+        </label>
 
         <label style={{ fontSize: '0.9rem' }}>
           {editandoId ? 'Cambiar foto (Opcional, conserva la actual si no eliges otra):' : 'Foto del repuesto (Opcional):'}
@@ -279,13 +335,15 @@ export default function AdminRepuestos() {
         {repuestos.map((item) => (
           <li key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem 0', borderBottom: '1px solid #333' }}>
             <span>
-              <strong>#{item.id}</strong> - {item.nombre} ({item.estado}) {item.imagenUrl ? '📷' : ''}
+              <strong>#{item.id}</strong> - {item.nombre} ({item.estado}) —{' '}
+              <strong style={{ color: '#38bdf8' }}>{formatearCLP(item.precio)}</strong>{' '}
+              {item.imagenUrl ? '📷' : ''}
             </span>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button onClick={() => iniciarEdicion(item)} style={{ color: '#4dabf7' }}>
+              <button type="button" onClick={() => iniciarEdicion(item)} style={{ color: '#4dabf7' }}>
                 Editar
               </button>
-              <button onClick={() => eliminarRepuesto(item.id)} style={{ color: '#ff6b6b' }}>
+              <button type="button" onClick={() => eliminarRepuesto(item.id)} style={{ color: '#ff6b6b' }}>
                 Eliminar
               </button>
             </div>
