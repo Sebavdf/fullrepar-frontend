@@ -56,7 +56,9 @@
 }
 
 .navbar-actions.abierto {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
   padding-top: 0.8rem;
 }
 
@@ -78,6 +80,42 @@
 .nav-item.active {
   color: #38bdf8;
   background-color: rgba(56, 189, 248, 0.1);
+}
+
+.btn-carrito-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-carrito-header:hover {
+  background-color: #1e3a5f;
+  transform: translateY(-1px);
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background-color: #0284c7;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .btn-contacto-header {
@@ -121,7 +159,10 @@
 
   .navbar-actions,
   .navbar-actions.abierto {
-    display: block;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
     width: auto;
     padding-top: 0;
   }

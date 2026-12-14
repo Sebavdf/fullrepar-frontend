@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 import './Navbar.css';
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
+  const { totalItems, abrirCarrito } = useCart();
   const cerrar = () => setAbierto(false);
 
   const claseLink = ({ isActive }) => (isActive ? 'nav-item active' : 'nav-item');
+
+  const manejarAbrirCarrito = () => {
+    cerrar();
+    abrirCarrito();
+  };
 
   return (
     <header className="navbar-header">
@@ -54,6 +61,20 @@ export default function Navbar() {
 
       {/* Botón de acción rápida */}
       <div className={`navbar-actions ${abierto ? 'abierto' : ''}`}>
+        <button
+          type="button"
+          className="btn-carrito-header"
+          aria-label="Abrir carrito"
+          onClick={manejarAbrirCarrito}
+        >
+          <span aria-hidden="true">🛒</span>
+          <span>Carrito</span>
+          {totalItems > 0 && (
+            <span className="cart-badge" data-testid="navbar-cart-badge">
+              {totalItems}
+            </span>
+          )}
+        </button>
         <a
           href="https://wa.me/56928168355?text=Hola,%20quiero%20agendar%20una%20visita%20tecnica"
           target="_blank"

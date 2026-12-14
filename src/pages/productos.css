@@ -69,33 +69,87 @@
 .producto-card h3 {
   font-size: 1.2rem;
   color: #f8fafc;
-  margin: 0 0 0.8rem 0;
+  margin: 0 0 0.45rem 0;
   line-height: 1.3;
+}
+
+.producto-precio {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.7rem;
 }
 
 .producto-card p {
   color: #94a3b8;
   font-size: 0.9rem;
   line-height: 1.5;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1.2rem 0;
   flex-grow: 1; /* Empuja el botón al fondo para que queden todos a la misma altura */
 }
 
-/* Botón de WhatsApp */
+.producto-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Botón principal */
 .btn-primary-small {
   display: block;
+  width: 100%;
   text-align: center;
   background-color: #0284c7;
   color: #ffffff;
   text-decoration: none;
+  border: none;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.65rem 1rem;
   border-radius: 8px;
+  cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-primary-small:hover {
   background-color: #0369a1;
   transform: translateY(-1px);
+}
+
+.btn-ver-en-carrito {
+  display: block;
+  width: 100%;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ver-en-carrito:hover {
+  background-color: rgba(56, 189, 248, 0.22);
+}
+
+.btn-secondary-small {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: transparent;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary-small:hover {
+  background-color: #334155;
+  color: #ffffff;
 }

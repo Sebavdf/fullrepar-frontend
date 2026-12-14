@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
+import CartDrawer from './components/CartDrawer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import Footer from './components/Footer';
 
@@ -12,20 +14,23 @@ import AdminRepuestos from './pages/AdminRepuestos'; // <-- 1. Importas la nueva
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
-      <main style={{ padding: '0rem' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/servicios" element={<Servicios />} />
-          <Route path="/trabajos" element={<Trabajos />} />
-          <Route path="/productos" element={<Productos />} />
-          <Route path="/retiro" element={<RetiroLavadora />} />
-          <Route path="/admin" element={<AdminRepuestos />} /> {/* <-- 2. Agregas la ruta */}
-        </Routes>
-      </main>
-      <Footer />
-      <WhatsAppFloat />
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <Navbar />
+        <main style={{ padding: '0rem' }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/servicios" element={<Servicios />} />
+            <Route path="/trabajos" element={<Trabajos />} />
+            <Route path="/productos" element={<Productos />} />
+            <Route path="/retiro" element={<RetiroLavadora />} />
+            <Route path="/admin" element={<AdminRepuestos />} /> {/* <-- 2. Agregas la ruta */}
+          </Routes>
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+        <CartDrawer />
+      </BrowserRouter>
+    </CartProvider>
   );
 }
